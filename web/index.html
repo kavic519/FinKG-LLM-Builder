@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>金融投资事件知识图谱</title>
+    <link rel="stylesheet" href="/static/styles.css?v=stable-node-browser-20260528" />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vis-network@9/dist/vis-network.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">金融知识图谱实验</p>
+        <h1>金融投资事件知识图谱</h1>
+      </div>
+      <div class="status" id="status">加载中</div>
+    </header>
+
+    <main class="layout">
+      <section class="summary-grid" id="summaryGrid"></section>
+
+      <section class="band">
+        <div class="section-title">
+          <h2>统计分析</h2>
+        </div>
+        <div class="charts">
+          <div class="chart" id="roundChart"></div>
+          <div class="chart" id="yearChart"></div>
+          <div class="chart" id="currencyChart"></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="search-panel">
+          <div class="field-row">
+            <input id="searchInput" type="search" value="红杉资本" aria-label="搜索企业或投资方" />
+            <button id="searchButton" title="搜索">⌕</button>
+          </div>
+          <div class="quick-row">
+            <button class="chip" data-query="红杉资本">红杉资本</button>
+            <button class="chip" data-query="腾讯投资">腾讯投资</button>
+            <button class="chip" data-query="邦盛科技">邦盛科技</button>
+          </div>
+
+          <div class="result-block">
+            <h2 id="nodeSummaryTitle">Nodes</h2>
+            <div class="filter-hint">点击类型查看该类全部节点</div>
+            <div class="node-labels" id="nodeLabels"></div>
+            <div class="node-browser" id="nodeBrowser"></div>
+          </div>
+
+          <div class="result-block">
+            <h2>实体结果</h2>
+            <div id="entityResults"></div>
+          </div>
+          <div class="result-block">
+            <h2>事件结果</h2>
+            <div id="eventResults"></div>
+          </div>
+        </aside>
+
+        <section class="graph-panel">
+          <div class="graph-head">
+            <div>
+              <h2>图谱关系</h2>
+              <span id="graphMeta"></span>
+            </div>
+            <div class="graph-actions">
+              <button class="ghost" id="fullGraphButton">全图样例</button>
+              <button class="ghost" id="fitGraphButton">重置视图</button>
+            </div>
+          </div>
+          <div id="graph"></div>
+        </section>
+
+        <aside class="detail-panel">
+          <h2>详情面板</h2>
+          <div id="nodeDetail" class="node-detail"></div>
+          <div id="eventDetail" class="detail-empty">选择图谱节点或事件查看详情</div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/static/app.js?v=stable-node-browser-20260528"></script>
+  </body>
+</html>
